@@ -1,0 +1,52 @@
+{
+  "id": "example-streaming",
+  "serviceName": "Example Streaming Co.",
+  "domain": "example-streaming.test",
+  "version": "1.0.0",
+  "lastVerified": "2026-06-01",
+  "notes": "Illustrative sample recipe; not a real service.",
+  "steps": [
+    {
+      "id": "open-account-menu",
+      "description": "Open the account menu",
+      "action": "click",
+      "target": { "selector": "#account-menu", "textMatch": "Account" },
+      "automatable": true
+    },
+    {
+      "id": "go-to-plans",
+      "description": "Navigate to Plans & Billing",
+      "action": "click",
+      "target": { "selector": "a[href='/account/billing']" },
+      "automatable": true
+    },
+    {
+      "id": "click-cancel",
+      "description": "Click Cancel Membership",
+      "action": "click",
+      "target": { "selector": "button.cancel-membership" },
+      "automatable": true,
+      "darkPatterns": ["confirmshaming", "misdirection"]
+    },
+    {
+      "id": "decline-retention-offer",
+      "description": "Decline the retention offer",
+      "action": "click",
+      "target": { "selector": "button.no-thanks" },
+      "automatable": true,
+      "darkPatterns": ["hidden-cost"]
+    },
+    {
+      "id": "final-confirm",
+      "description": "Confirm cancellation",
+      "action": "confirm",
+      "target": { "selector": "button.confirm-cancel" },
+      "automatable": false
+    }
+  ],
+  "automation": {
+    "supported": true,
+    "blocked_by": [],
+    "confirmation_steps": ["click-cancel"]
+  }
+}

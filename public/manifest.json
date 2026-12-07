@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Cancellation Graveyard",
+  "description": "Guides you step-by-step through cancelling subscriptions and flags dark patterns along the way.",
+  "version": "0.1.0",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Cancellation Graveyard"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/injector.js"],
+      "css": ["ui/styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [],
+  "web_accessible_resources": [
+    {
+      "resources": ["recipes/*.json"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

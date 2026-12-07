@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Blocks commits that leak premium code/secrets into this PUBLIC repo.
+# Scans STAGED CONTENT (git diff --cached), not the working tree.
+
+PATTERNS=(
+  "macro-engine"
+  "STRIPE_SECRET"
+  "SERVICE_ROLE"
+  "CHROME_WEB_STORE_TOKEN"
+  "sk_live"
+  "sk_test"
+  "eyJ"
+  "sb_secret_"
+)
+
+staged_files=$(git diff --cached --name-only --diff-filter=ACM)
+blocked=0
+
+while IFS= read -r file; do
+  [[ -z "$file" ]] && continue
+
+  # Path-based block: premium/ dirs and any .env* except .env.example
+  if [[ "$file" == *"premium/"* ]]; then
+    echo "BLOCKED: staged path '$file' matches forbidden pattern 'premium/'"
+    blocked=1
+  fi
+  if [[ "$file" == *.env* && "$file" != *.env.example ]]; then
+    echo "BLOCKED: staged path '$file' matches forbidden pattern '.env' (only .env.example is allowed)"
+    blocked=1
+  fi
+
+  # Content-based block: only look at added lines, so removing a secret never trips this.
+  # .env.example legitimately contains variable NAMES (e.g. STRIPE_SECRET_KEY=)
+  # that substring-match our patterns without holding any real secret VALUE.
+  if [[ "$file" != *.env.example && "$file" != .githooks/* ]]; then
+    added_lines=$(git diff --cached -- "$file" | grep '^+' | grep -v '^+++')
+    for pattern in "${PATTERNS[@]}"; do
+      if grep -qi -- "$pattern" <<<"$added_lines"; then
+        echo "BLOCKED: staged file '$file' contains forbidden pattern '$pattern'"
+        blocked=1
+      fi
+    done
+  fi
+done <<<"$staged_files"
+
+if [[ "$blocked" -ne 0 ]]; then
+  echo ""
+  echo "Commit rejected: forbidden secret/premium content detected in staged changes."
+  echo "Remove it (or move it to the private repo) and try again. Do not use --no-verify."
+  exit 1
+fi
+
+exit 0

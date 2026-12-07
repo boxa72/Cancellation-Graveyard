@@ -1,0 +1,33 @@
+{
+  "name": "cancellation-co-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser extension that guides users through cancelling subscriptions and flags dark patterns.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint:recipes": "tsx scripts/lint-recipes.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.270",
+    "@types/node": "^20.19.43",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.4",
+    "vite": "^8.4.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

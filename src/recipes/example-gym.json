@@ -1,0 +1,37 @@
+{
+  "id": "example-gym",
+  "serviceName": "Example Gym Chain",
+  "domain": "example-gym.test",
+  "version": "1.0.0",
+  "lastVerified": "2026-06-01",
+  "notes": "Illustrative sample recipe; not a real service. Cancellation requires phone confirmation.",
+  "steps": [
+    {
+      "id": "open-membership-page",
+      "description": "Go to Membership settings",
+      "action": "navigate",
+      "target": { "selector": "a[href='/membership']" },
+      "automatable": true
+    },
+    {
+      "id": "find-cancel-link",
+      "description": "Locate the cancellation link, hidden below the fold",
+      "action": "click",
+      "target": { "selector": "a.cancel-link", "textMatch": "cancel membership" },
+      "automatable": true,
+      "darkPatterns": ["obstruction", "roach-motel"]
+    },
+    {
+      "id": "call-required",
+      "description": "You must call support to finalize cancellation",
+      "action": "confirm",
+      "automatable": false,
+      "darkPatterns": ["obstruction"]
+    }
+  ],
+  "automation": {
+    "supported": false,
+    "blocked_by": ["phone-call-required"],
+    "confirmation_steps": []
+  }
+}
