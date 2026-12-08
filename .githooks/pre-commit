@@ -35,7 +35,7 @@ while IFS= read -r file; do
   # .env.example legitimately contains variable NAMES (e.g. STRIPE_SECRET_KEY=)
   # that substring-match our patterns without holding any real secret VALUE.
   if [[ "$file" != *.env.example && "$file" != .githooks/* ]]; then
-    added_lines=$(git diff --cached -- "$file" | grep '^+' | grep -v '^+++')
+    added_lines=$(git diff --cached -- "$file" | grep '^+' | grep -v '^+++' || true)
     for pattern in "${PATTERNS[@]}"; do
       if grep -qi -- "$pattern" <<<"$added_lines"; then
         echo "BLOCKED: staged file '$file' contains forbidden pattern '$pattern'"
