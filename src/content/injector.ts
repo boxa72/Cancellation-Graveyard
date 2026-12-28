@@ -12,5 +12,5 @@ async function init(): Promise<void> {
 }
 
 init().catch((err) => {
-  console.error("[Cancellation Co-Pilot] failed to initialize", err);
+  console.error("[Cancellation-Graveyard] failed to initialize", err);
 });

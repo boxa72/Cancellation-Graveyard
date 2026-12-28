@@ -9,7 +9,7 @@ import type { CancellationRecipe } from "../types";
  * them without updating the premium repo in lockstep.
  */
 
-const UPGRADE_URL = "https://cancellationcopilot.app/upgrade";
+const UPGRADE_URL = "https://cancellation-graveyard.app/upgrade";
 
 export async function executeAutoPilot(
   recipe: CancellationRecipe,

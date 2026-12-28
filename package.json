@@ -1,5 +1,5 @@
 {
-  "name": "cancellation-co-pilot",
+  "name": "cancellation-graveyard",
   "version": "0.1.0",
   "private": true,
   "description": "Browser extension that guides users through cancelling subscriptions and flags dark patterns.",

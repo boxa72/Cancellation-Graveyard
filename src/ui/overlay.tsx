@@ -53,7 +53,7 @@ function Overlay({ recipe, isPremium }: OverlayProps) {
 
 export function mountOverlay(recipe: CancellationRecipe, isPremium: boolean): void {
   const host = document.createElement("div");
-  host.id = "cancellation-co-pilot-root";
+  host.id = "cancellation-graveyard-root";
   document.body.appendChild(host);
 
   const root = createRoot(host);
