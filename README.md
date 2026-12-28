@@ -5,7 +5,7 @@ subscriptions step by step, and flags dark patterns — confirmshaming, hidden
 costs, forced continuity, and more — along the way.
 
 This is the **open-core** extension: recipes, the overlay UI, and the
-highlighting engine are all here and MIT-licensed. One-click AutoPilot
+highlighting engine are all here and AGPL-licensed. One-click AutoPilot
 automation is a premium feature powered by a separate, closed-source engine;
 this repo only ships a stub (`src/content/premium-hook.ts`) that redirects to
 the upgrade page.
