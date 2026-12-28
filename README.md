@@ -37,4 +37,6 @@ See [`src/recipes/SCHEMA.md`](src/recipes/SCHEMA.md) for the recipe format and
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+- **Extension code** (`src/content/`, `src/ui/`, `scripts/`): [GNU AGPL-3.0](LICENSE)
+- **Cancellation recipes** (`src/recipes/`): [CC BY-SA 4.0](src/recipes/LICENSE)
+- **Premium / AutoPilot backend:** Proprietary, closed-source (not included in this repo)
