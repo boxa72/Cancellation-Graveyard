@@ -9,7 +9,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint:recipes": "tsx scripts/lint-recipes.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "audit": "npm audit --omit=dev",
+    "check": "npm run typecheck && npm run lint && npm run test"
   },
   "dependencies": {
     "react": "^18.3.1",
