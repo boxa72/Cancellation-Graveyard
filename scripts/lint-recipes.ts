@@ -3,7 +3,7 @@ import { join } from "node:path";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
 
-const RECIPES_DIR = join(__dirname, "..", "src", "recipes");
+const RECIPES_DIR = join(import.meta.dirname, "..", "src", "recipes");
 const SCHEMA_PATH = join(RECIPES_DIR, "schema.json");
 
 function main(): void {
