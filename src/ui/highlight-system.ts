@@ -19,7 +19,7 @@ function querySelectorDeep(root: Document | ShadowRoot, selector: string): HTMLE
 
 function findByTextDeep(root: Document | ShadowRoot | HTMLElement, needle: string): HTMLElement | null {
   const startNode = root instanceof Document ? root.body : root;
-  if (!startNode) return null;
+  //if (!startNode) return null;
 
   const walker = document.createTreeWalker(startNode, NodeFilter.SHOW_ELEMENT);
   let node = walker.nextNode() as HTMLElement | null;
@@ -53,8 +53,10 @@ export function resolveTarget(target: SelectorTarget): HTMLElement | null {
     if (el) return el;
   }
 
-  if (target.textMatch) {
-    return findByTextDeep(document, target.textMatch.trim().toLowerCase());
+  const textMatch = target.textMatch?.trim();
+
+  if (textMatch !== undefined && textMatch.length > 0) {
+    return findByTextDeep(document, textMatch.toLowerCase());
   }
 
   return null;

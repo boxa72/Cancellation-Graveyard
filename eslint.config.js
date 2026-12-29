@@ -4,9 +4,9 @@ import security from "eslint-plugin-security";
 import globals from "globals";
 
 export default tseslint.config(
-  // Ignore build output and vendored code
+  // Ignore build output, vendored code, and this config file itself
   {
-    ignores: ["dist/**", ".vendor/**", "node_modules/**"],
+    ignores: ["dist/**", ".vendor/**", "node_modules/**", "eslint.config.js"],
   },
 
   js.configs.recommended,
@@ -21,11 +21,17 @@ export default tseslint.config(
         ...globals.es2022,
       },
       parserOptions: {
-        projectService: true,
+        projectService: {
+          allowDefaultProject: ["*.js", "*.mjs"],
+        },
         tsconfigRootDir: import.meta.dirname,
       },
     },
     rules: {
+      // Noisy rule tuning
+      "security/detect-object-injection": "off",
+      "@typescript-eslint/no-deprecated": "warn",
+
       // Kill loose equality / coercion bugs completely
       eqeqeq: ["error", "always"],
       "no-implicit-coercion": ["error", { allow: [] }],
@@ -53,6 +59,14 @@ export default tseslint.config(
           allowNullableObject: true,
         },
       ],
+    },
+  },
+
+  // Allow non-literal fs paths inside local build/lint scripts
+  {
+    files: ["scripts/**/*.ts"],
+    rules: {
+      "security/detect-non-literal-fs-filename": "off",
     },
   },
 

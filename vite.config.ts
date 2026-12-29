@@ -18,7 +18,7 @@ export default defineConfig({
   build: {
     outDir: "dist",
     emptyOutDir: true,
-    rollupOptions: {
+    rolldownOptions: {
       input: {
         injector: resolve(__dirname, "src/content/injector.ts"),
         background: resolve(__dirname, "src/background.ts"),

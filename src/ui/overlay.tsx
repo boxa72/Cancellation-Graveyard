@@ -21,21 +21,19 @@ function Overlay({ recipe, isPremium }: OverlayProps) {
   const [targetVisible, setTargetVisible] = useState(true);
 
   const currentStep = recipe.steps[stepIndex];
+  if (!currentStep) {
+    return null;
+  }
 
   useEffect(() => {
     clearHighlights();
-    if (!currentStep?.target) {
+    if (!currentStep.target) {
       setTargetEl(null);
       setTargetVisible(true);
       return;
     }
 
-    const target = currentStep?.target;
-    if (!target) {
-      setTargetEl(null);
-      setTargetVisible(true);
-      return;
-    }
+    const target = currentStep.target;
 
     const check = () => {
       const el = resolveTarget(target);
@@ -44,7 +42,8 @@ function Overlay({ recipe, isPremium }: OverlayProps) {
         setTargetEl(el);
         setTargetVisible(true);
       } else {
-        setTargetEl(el ?? null);
+        clearHighlights();
+        setTargetEl(el);
         setTargetVisible(false);
       }
     };
@@ -52,7 +51,9 @@ function Overlay({ recipe, isPremium }: OverlayProps) {
     check();
     // Re-check briefly in case a tab switch or delayed modal just fired
     const timer = window.setInterval(check, 400);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearInterval(timer);
+    };
   }, [stepIndex, currentStep]);
 
   const goTo = (index: number) => {
@@ -66,7 +67,7 @@ function Overlay({ recipe, isPremium }: OverlayProps) {
       targetEl.click();
     }
     if (stepIndex < recipe.steps.length - 1) {
-      window.setTimeout(() => goTo(stepIndex + 1), 150);
+        window.setTimeout(() => {goTo(stepIndex + 1)}, 150);
     }
   };
 
@@ -99,7 +100,7 @@ function Overlay({ recipe, isPremium }: OverlayProps) {
             </div>
           )}
           <div style={{ display: "flex", gap: "8px", marginTop: "12px", flexWrap: "wrap" }}>
-            <button onClick={() => goTo(stepIndex - 1)} disabled={stepIndex === 0}>
+            <button onClick={() => {goTo(stepIndex - 1)}} disabled={stepIndex === 0}>
               Back
             </button>
             <button
@@ -110,7 +111,7 @@ function Overlay({ recipe, isPremium }: OverlayProps) {
               {currentStep.action === "confirm" ? "Click & Confirm" : "Click & Next"}
             </button>
             <button
-              onClick={() => goTo(stepIndex + 1)}
+              onClick={() => {goTo(stepIndex + 1)}}
               disabled={stepIndex === recipe.steps.length - 1}
             >
               Skip
@@ -126,7 +127,7 @@ function Overlay({ recipe, isPremium }: OverlayProps) {
               fontWeight: idx === stepIndex ? 700 : 400,
               cursor: "pointer",
             }}
-            onClick={() => goTo(idx)}
+            onClick={() => {goTo(idx)}}
           >
             <strong>
               {idx + 1}. {step.description}
@@ -150,7 +151,7 @@ function Overlay({ recipe, isPremium }: OverlayProps) {
             cursor: "pointer",
             padding: 0,
           }}
-          onClick={() => setShowAll((prev) => !prev)}
+          onClick={() => {setShowAll((prev) => !prev)}}
         >
           {showAll ? "Switch to step-by-step view" : "View all steps"}
         </button>

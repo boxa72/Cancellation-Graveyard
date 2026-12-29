@@ -1,1 +1,1 @@
-{"root":["./src/background.ts","./src/types.ts","./src/content/injector.ts","./src/content/premium-hook.ts","./src/content/recipe-loader.ts","./src/ui/highlight-system.ts","./src/ui/overlay.tsx","./scripts/lint-recipes.ts"],"version":"5.9.3"}
+{"root":["./src/background.ts","./src/types.ts","./src/content/injector.ts","./src/content/premium-hook.ts","./src/content/recipe-loader.ts","./src/ui/highlight-system.ts","./src/ui/overlay.tsx","./scripts/lint-recipes.ts","./vite.config.ts"],"version":"5.9.3"}

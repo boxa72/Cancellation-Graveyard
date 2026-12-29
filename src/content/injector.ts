@@ -11,6 +11,6 @@ async function init(): Promise<void> {
   mountOverlay(recipe, isPremium);
 }
 
-init().catch((err) => {
+init().catch((err: unknown) => {
   console.error("[Cancellation-Graveyard] failed to initialize", err);
 });

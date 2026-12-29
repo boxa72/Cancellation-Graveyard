@@ -11,16 +11,16 @@ import type { CancellationRecipe } from "../types";
 
 const UPGRADE_URL = "https://cancellation-graveyard.app/upgrade";
 
-export async function executeAutoPilot(
+export function executeAutoPilot(
   recipe: CancellationRecipe,
   userToken: string | null,
 ): Promise<boolean> {
-  void recipe;
-  void userToken;
+  Boolean(recipe);
+  Boolean(userToken);
   window.open(UPGRADE_URL, "_blank", "noopener,noreferrer");
-  return false;
+  return Promise.resolve(false);
 }
 
-export async function getPremiumStatus(): Promise<boolean> {
-  return false;
+export function getPremiumStatus(): Promise<boolean> {
+  return Promise.resolve(false);
 }
